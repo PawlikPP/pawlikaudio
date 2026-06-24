@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paweł Pawlikowski | Projektowanie Dźwięku & Postprodukcja Audio</title>
+  <meta name="description" content="Sound designer i audio post-production specialist. Projektowanie dźwięku, foley, miksowanie, mastering i przygotowanie dźwięku do filmu, animacji, materiałów wideo oraz słuchowisko.">
+  <meta name="theme-color" content="#061013">
+  <script>document.documentElement.classList.add("js-enabled");</script>
+  <style>
+    :root {
+      --bg: #061013;
+      --bg-deep: #02080a;
+      --bg-soft: #0b1c20;
+      --ink: #f5eee8;
+      --muted: #b9c2c3;
+      --quiet: #7e8f91;
+      --line: rgba(238, 214, 198, 0.16);
+      --panel: rgba(10, 25, 29, 0.78);
+      --panel-strong: rgba(12, 31, 36, 0.94);
+      --accent: #ef835f;
+      --accent-strong: #ff9a75;
+      --teal: #64d0ca;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-deep);
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(100, 208, 202, 0.1), transparent 28rem),
+        radial-gradient(circle at 82% 8%, rgba(239, 131, 95, 0.12), transparent 30rem),
+        linear-gradient(180deg, #071114 0%, #061013 44%, #02080a 100%);
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-strong);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(3, 11, 13, 0.76);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-width: 270px;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .brand-role {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a.is-active {
+      color: var(--ink);
+      background: rgba(239, 131, 95, 0.12);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      margin: 5px auto;
+      background: currentColor;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-open .menu-toggle span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-open .menu-toggle span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-open .menu-toggle span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .hero {
+      position: relative;
+      min-height: min(760px, 86svh);
+      padding: 128px 0 76px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border-bottom: 1px solid rgba(238, 214, 198, 0.08);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      background:
+        linear-gradient(90deg, rgba(2, 8, 10, 0.96) 0%, rgba(2, 8, 10, 0.82) 33%, rgba(2, 8, 10, 0.38) 62%, rgba(2, 8, 10, 0.56) 100%),
+        linear-gradient(180deg, rgba(2, 8, 10, 0.46) 0%, rgba(2, 8, 10, 0.16) 48%, rgba(2, 8, 10, 0.94) 100%),
+        url('hero-bg.jpg') center / cover no-repeat;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      background:
+        linear-gradient(90deg, transparent 0, rgba(100, 208, 202, 0.08) 52%, transparent 82%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 92px);
+      mix-blend-mode: screen;
+      opacity: 0.52;
+    }
+
+    .hero-content {
+      width: min(650px, 100%);
+      padding-top: 22px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent-strong);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 22px;
+      max-width: 660px;
+      font-size: 4.6rem;
+      line-height: 0.98;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1 span,
+    .accent {
+      color: var(--accent);
+    }
+
+    .lead {
+      width: min(520px, 100%);
+      margin-bottom: 30px;
+      color: #d5dddc;
+      font-size: 1.06rem;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      min-width: 168px;
+      padding: 0 22px;
+      border: 1px solid rgba(245, 238, 232, 0.22);
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      margin-left: 10px;
+      stroke-width: 2;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 131, 95, 0.66);
+      background: rgba(239, 131, 95, 0.12);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), #c95e45);
+      box-shadow: 0 14px 42px rgba(239, 131, 95, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-strong), #d86b4c);
+    }
+
+    .quick-services {
+      padding: 22px 0 44px;
+    }
+
+    .service-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .strip-item {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      align-items: center;
+      gap: 18px;
+      min-height: 118px;
+      padding: 22px;
+      background: rgba(5, 17, 20, 0.9);
+    }
+
+    .strip-icon,
+    .service-icon,
+    .stat-icon {
+      color: var(--accent);
+    }
+
+    .strip-item h3 {
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .strip-item p,
+    .service-card p,
+    .portfolio-card p,
+    .contact-card p,
+    .bio-copy p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+        rgba(2, 8, 10, 0.28);
+      border-top: 1px solid rgba(238, 214, 198, 0.08);
+      border-bottom: 1px solid rgba(238, 214, 198, 0.08);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      font-size: 2.1rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      width: min(500px, 100%);
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .portrait {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(239, 131, 95, 0.62);
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      box-shadow: var(--shadow);
+    }
+
+    .portrait img {
+      width: 100%;
+      aspect-ratio: 1 / 1.18;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .bio-copy h2 {
+      margin-bottom: 20px;
+      font-size: 2.45rem;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: visible;
+      background: var(--line);
+    }
+
+    .stat {
+      min-height: 144px;
+      padding: 22px 18px;
+      background: rgba(7, 19, 23, 0.78);
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .stat svg {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 268px;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)),
+        var(--panel);
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      opacity: 0.72;
+    }
+
+    .service-card svg {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 20px 0 0;
+      list-style: none;
+    }
+
+    .service-list li {
+      padding: 5px 9px;
+      border: 1px solid rgba(245, 238, 232, 0.14);
+      border-radius: 999px;
+      color: #d8e4e3;
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+    }
+
+    .workflow-step {
+      min-height: 96px;
+      padding: 18px 20px;
+      background: rgba(4, 14, 17, 0.86);
+    }
+
+    .workflow-step span {
+      display: block;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    .workflow-step strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .portfolio-card {
+      position: relative;
+      min-height: 256px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel-strong);
+      isolation: isolate;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .portfolio-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--position, center);
+      filter: saturate(0.9) contrast(1.05);
+      transition: transform 260ms ease, filter 260ms ease;
+      z-index: -2;
+    }
+
+    .portfolio-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(2, 8, 10, 0.04) 0%, rgba(2, 8, 10, 0.28) 38%, rgba(2, 8, 10, 0.92) 100%),
+        linear-gradient(45deg, rgba(239, 131, 95, 0.14), rgba(100, 208, 202, 0.05));
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(239, 131, 95, 0.64);
+    }
+
+    .portfolio-card:hover img {
+      transform: scale(1.06);
+      filter: saturate(1.08) contrast(1.08);
+    }
+
+    .play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(245, 238, 232, 0.54);
+      border-radius: 50%;
+      background: rgba(2, 8, 10, 0.58);
+      transform: translate(-50%, -50%);
+    }
+
+    .play svg {
+      width: 24px;
+      height: 24px;
+      margin-left: 4px;
+      fill: var(--ink);
+      stroke: var(--ink);
+    }
+
+    .portfolio-info {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 20px;
+    }
+
+    .portfolio-info h3 {
+      margin-bottom: 3px;
+      font-size: 0.94rem;
+      text-transform: uppercase;
+    }
+
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent-strong);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .portfolio-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .partners-copy {
+      max-width: 900px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background:
+        linear-gradient(135deg, rgba(239, 131, 95, 0.08), rgba(100, 208, 202, 0.06)),
+        rgba(6, 17, 20, 0.74);
+    }
+
+    .partners-copy p {
+      margin: 0;
+      font-size: 1.03rem;
+    }
+
+    .partners-copy p + p {
+      margin-top: 16px;
+    }
+
+    .partners-copy strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .contact {
+      position: relative;
+      padding: 68px 0 30px;
+      overflow: hidden;
+      border-top: 1px solid rgba(238, 214, 198, 0.1);
+      background:
+        linear-gradient(120deg, rgba(2, 8, 10, 0.96), rgba(6, 25, 29, 0.9)),
+        var(--bg-deep);
+    }
+
+    .contact::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 480px;
+      height: 220px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .contact-decoration {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 480px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: 0 0 var(--radius) 0;
+    }
+
+    .contact-decoration::before {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 480px;
+      height: 220px;
+      opacity: 0.45;
+      background:
+        repeating-radial-gradient(ellipse at center, transparent 0 9px, rgba(100, 208, 202, 0.38) 10px 11px, transparent 12px 17px);
+      transform: rotate(-8deg);
+    }
+
+    .contact-decoration::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(2,8,10,0.85) 0%, rgba(2,8,10,0.4) 40%, transparent 70%),
+                  linear-gradient(0deg, rgba(2,8,10,0.7) 0%, transparent 50%);
+    }
+
+    .contact-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr 0.85fr 0.85fr;
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+    }
+
+    .contact-card {
+      min-height: 210px;
+      padding: 28px;
+      background: rgba(3, 12, 15, 0.9);
+    }
+
+    .contact-card h2,
+    .contact-card h3 {
+      margin-bottom: 14px;
+      font-size: 1.16rem;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .contact-list a,
+    .contact-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .contact-list svg,
+    .contact-line svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: var(--accent);
+    }
+
+    .contact-list a:hover,
+    .contact-line:hover {
+      color: var(--ink);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-actions .btn {
+      min-width: 0;
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 0.78rem;
+    }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 1;
+      margin-top: 28px;
+      color: rgba(245, 238, 232, 0.42);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    [data-reveal] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-enabled [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 420ms ease, transform 420ms ease;
+    }
+
+    .js-enabled [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .site-nav a {
+        padding: 0 10px;
+      }
+
+      h1 {
+        font-size: 3.8rem;
+      }
+
+      .service-strip,
+      .services-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        grid-template-columns: 340px 1fr;
+        gap: 34px;
+      }
+
+      .stats,
+      .workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .container {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .nav-wrap {
+        min-height: 68px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-name {
+        font-size: 0.9rem;
+      }
+
+      .brand-role {
+        font-size: 0.68rem;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .site-nav {
+        position: fixed;
+        top: 68px;
+        right: 14px;
+        left: 14px;
+        display: grid;
+        gap: 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(3, 11, 13, 0.96);
+        box-shadow: var(--shadow);
+        transform: translateY(-14px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .menu-open .site-nav {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .site-nav a {
+        justify-content: center;
+        min-height: 48px;
+      }
+
+      .hero {
+        min-height: 82svh;
+        padding: 108px 0 58px;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(2, 8, 10, 0.95) 0%, rgba(2, 8, 10, 0.76) 52%, rgba(2, 8, 10, 0.58) 100%),
+          linear-gradient(180deg, rgba(2, 8, 10, 0.36) 0%, rgba(2, 8, 10, 0.88) 100%),
+          url('hero-bg.jpg') center / cover no-repeat;
+      }
+
+      h1 {
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .section {
+        padding: 44px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head h2,
+      .bio-copy h2 {
+        font-size: 1.85rem;
+      }
+
+      .section-head p {
+        margin-top: 12px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait {
+        width: min(420px, 100%);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-role {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 98px;
+      }
+
+      h1 {
+        font-size: 2.42rem;
+      }
+
+      .eyebrow {
+        font-size: 0.72rem;
+      }
+
+      .btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .quick-services {
+        padding-top: 14px;
+      }
+
+      .service-strip,
+      .services-grid,
+      .portfolio-grid,
+      .stats,
+      .workflow,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .strip-item {
+        min-height: 104px;
+        padding: 18px;
+      }
+
+      .portfolio-card {
+        min-height: 230px;
+      }
+
+      .contact-actions .btn {
+        width: auto;
+      }
+    }
+    .lang-secondary { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Paweł Pawlikowski, strona główna">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M6 24h4m4 0h2m4-13v26m5-31v38m5-33v28m5-22v16m5-12v8m4-5h-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Paweł Pawlikowski</span>
+          <span class="brand-role">Projektowanie Dźwięku | Postprodukcja Audio</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="#home">Strona główna</a>
+        <a href="#omnie">O mnie</a>
+        <a href="#uslugi">Usługi</a>
+        <a href="#portfolio">Realizacje</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content" data-reveal>
+          <p class="eyebrow">Projektowanie dźwięku | Postprodukcja Audio | Montaż efektów dźwiękowych</p>
+          <h1>Sound design, który tworzy <span>emocje</span></h1>
+          <p class="lead">Ponad 12 lat praktycznego doświadczenia w tworzeniu dźwięku do animacji, słuchowisk, live action i materiałów wideo. Precyzyjna postprodukcja, filmowa wyobraźnia i dźwięk dopasowany do historii.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#portfolio">
+              Zobacz portfolio
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn" href="#kontakt">Skontaktuj się</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-services" aria-label="Najważniejsze usługi">
+      <div class="container">
+        <ul class="service-strip" data-reveal>
+          <li class="strip-item">
+            <span class="strip-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M7 24h4m4-9v18m6-26v34m6-25v16m6-22v28m6-19v10m4-5h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3>Projektowanie Dźwięku</h3>
+              <p>Foley, SFX, ambience, soundscapes</p>
+            </div>
+          </li>
+          <li class="strip-item">
+            <span class="strip-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M12 12v24m12-30v36m12-26v20M8 17h8m16 0h8M20 31h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 12h4v-4h-4v4Zm22 0h4v-4h-4v4Zm-12 27h4v-4h-4v4Z" stroke="currentColor" stroke-width="2.2"/></svg>
+            </span>
+            <div>
+              <h3>Postprodukcja Audio</h3>
+              <p>Edycja, montaż, synchronizacja</p>
+            </div>
+          </li>
+          <li class="strip-item">
+            <span class="strip-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M8 27v-6m6 12V15m6 24V9m6 32V7m6 32V9m6 24V15m6 12v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3>Miksowanie</h3>
+              <p>Stereo, surround, Dolby Atmos, 3D</p>
+            </div>
+          </li>
+          <li class="strip-item">
+            <span class="strip-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="2.1"/><circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="2.1"/><path d="M24 2v6m0 32v6M2 24h6m32 0h6m-7.2-14.8-4.2 4.2M13.4 34.6l-4.2 4.2m0-29.6 4.2 4.2m21.2 21.2 4.2 4.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3>Mastering + DCP</h3>
+              <p>Finalizacja i przygotowanie do dystrybucji</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="omnie">
+      <div class="container about-grid">
+        <figure class="portrait" data-reveal>
+          <img src="portrait.jpg" alt="Paweł Pawlikowski w studiu audio">
+        </figure>
+        <div class="bio-copy" data-reveal>
+          <p class="eyebrow">O mnie</p>
+          <h2>Dźwięk to moja pasja</h2>
+          <p>Nazywam się <strong>Paweł Pawlikowski</strong>. Tworzę dźwięki, które budują światy, wzmacniają narrację i zostają w pamięci. Łączę kreatywność z techniczną precyzją, aby dostarczać dopracowane audio do różnych mediów: od animacji i kanałów YouTube po produkcje fabularne oraz projekty audio.</p>
+          <div class="stats" aria-label="Najważniejsze informacje">
+            <div class="stat">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 15 8.5 22 9l-5.3 4.8 1.6 6.8L12 17l-6.3 3.6 1.6-6.8L2 9l7-.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <strong>12+</strong>
+              <span>lat doświadczenia</span>
+            </div>
+            <div class="stat">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h2m2-5v10m4-14v20m4-16v10m4-5h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <strong>100+</strong>
+              <span>zrealizowanych projektów</span>
+            </div>
+            <div class="stat">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-8h4M4 13v5a2 2 0 0 0 2 2h2v-8H4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <strong>Wysoka</strong>
+              <span>jakość dźwięku</span>
+            </div>
+            <div class="stat">
+              <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0m-4 9a6 6 0 0 1 12 0m4 0a5 5 0 0 0-4-4.9M19 8a3 3 0 0 0-3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <strong>Zespołowe</strong>
+              <span>podejście do pracy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="uslugi">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Usługi</p>
+            <h2>Kompletna opieka nad dźwiękiem</h2>
+          </div>
+          <p>Od koncepcji brzmienia, przez edycję i montaż, aż po miks i finalne przygotowanie materiału do publikacji lub dystrybucji kinowej.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-reveal>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h2m2-7v14m4-17v20m4-15v10m4-5h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <h3>Projektowanie Dźwięku & SFX</h3>
+            <p>Projektowanie brzmień, efektów i atmosfer, które prowadzą emocje widza i wzmacniają świat przedstawiony.</p>
+            <ul class="service-list">
+              <li>Foley</li>
+              <li>Ambience</li>
+              <li>Montaż SFX</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Postprodukcja Audio</h3>
+            <p>Czyszczenie, montaż, synchronizacja i organizacja materiału audio pod animację, film oraz formaty internetowe.</p>
+            <ul class="service-list">
+              <li>Montaż</li>
+              <li>Synchronizacja</li>
+              <li>Dialogi</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4v16m6-14v12m6-9v6M4 8h4m8 8h8m-10-4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <h3>Miksowanie</h3>
+            <p>Miks stereo i surround z naciskiem na czytelność dialogu, dynamikę scen i spójny, filmowy charakter produkcji.</p>
+            <ul class="service-list">
+              <li>Stereo</li>
+              <li>Surround</li>
+              <li>3D audio</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <h3>Mastering + DCP</h3>
+            <p>Finalne dopracowanie materiału, kontrola techniczna i przygotowanie dźwięku do wybranych standardów dystrybucji.</p>
+            <ul class="service-list">
+              <li>Mastering</li>
+              <li>DCP</li>
+              <li>Finalny eksport</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="workflow" aria-label="Proces pracy" data-reveal>
+          <div class="workflow-step"><span>01</span><strong>Brief i kierunek</strong></div>
+          <div class="workflow-step"><span>02</span><strong>Edycja i kreacja</strong></div>
+          <div class="workflow-step"><span>03</span><strong>Miks i korekty</strong></div>
+          <div class="workflow-step"><span>04</span><strong>Finalny export</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Wybrane realizacje</p>
+            <h2>Brzmienie dla obrazu i historii</h2>
+          </div>
+          <a class="portfolio-link" href="https://www.youtube.com/@pawlikaudio" target="_blank" rel="noreferrer">
+            Zobacz kanał YouTube
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="portfolio-grid">
+          <a class="portfolio-card" href="https://www.youtube.com/watch?v=0IMLFWsmSS8" target="_blank" rel="noreferrer" style="--position: left center" data-reveal>
+            <img src="https://img.youtube.com/vi/0IMLFWsmSS8/maxresdefault.jpg" alt="Kadr fantasy jako tło realizacji animacji 2D">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></svg></span>
+            <span class="portfolio-info">
+              <h3>Animacja 2D</h3>
+              <p>Projektowanie dźwięku, miksowanie</p>
+            </span>
+          </a>
+
+          <a class="portfolio-card" href="https://www.youtube.com/watch?v=9id-zh7U_3Q" target="_blank" rel="noreferrer" style="--position: 38% center" data-reveal>
+            <img src="https://img.youtube.com/vi/9id-zh7U_3Q/maxresdefault.jpg" alt="Kadr science fiction jako tło realizacji animacji 3D">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></svg></span>
+            <span class="portfolio-info">
+              <h3>Animacja 3D</h3>
+              <p>Projektowanie dźwięku, foley, miksowanie</p>
+            </span>
+          </a>
+
+          <a class="portfolio-card" href="https://www.youtube.com/watch?v=CRFZ8tRgpUQ" target="_blank" rel="noreferrer" style="--position: center center" data-reveal>
+            <img src="https://img.youtube.com/vi/CRFZ8tRgpUQ/maxresdefault.jpg" alt="Kadr nocnego miasta jako tło realizacji słuchowisko">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></svg></span>
+            <span class="portfolio-info">
+              <h3>Słuchowisko</h3>
+              <p>Montaż, ambience, miksowanie</p>
+            </span>
+          </a>
+
+          <a class="portfolio-card" href="https://www.youtube.com/watch?v=Z51kAQG1qGw" target="_blank" rel="noreferrer" style="--position: 68% center" data-reveal>
+            <img src="https://img.youtube.com/vi/Z51kAQG1qGw/maxresdefault.jpg" alt="Kadr filmowy jako tło realizacji live action">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></svg></span>
+            <span class="portfolio-info">
+              <h3>Live action</h3>
+              <p>Projektowanie dźwięku, postprodukcja</p>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="wspolpraca-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Współpraca</p>
+            <h2 id="wspolpraca-title">Projekty i partnerzy</h2>
+          </div>
+          <p>Doświadczenie w pracy z twórcami animacji, projektami audio, produkcją wideo i kanałami internetowymi.</p>
+        </div>
+        <div class="partners-copy" data-reveal>
+          <p>Pracuję z klientami z całego świata, wspierając produkcje, które potrzebują wyrazistego sound designu, dopracowanej postprodukcji i brzmienia dopasowanego do konkretnej historii.</p>
+          <p>Współpraca obejmuje zarówno projekty niezależne, jak i realizacje dla marek, twórców internetowych, studiów animacji, zespołów produkcyjnych oraz platform freelance.</p>
+          <p>Wśród partnerów, z którymi współpracuję lub współpracowałem, znajdują się między innymi <strong>Odd Nation Cartoons</strong>, <strong>AudioTeatr</strong>, <strong>Video Brothers</strong>, <strong>Pawlikowe Fanduby</strong>, <strong>CDA.pl</strong> oraz klienci pozyskiwani przez międzynarodowe platformy freelance.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="kontakt">
+    <div class="container">
+      <div class="contact-grid" data-reveal>
+        <section class="contact-card">
+          <h2>Kontakt</h2>
+          <ul class="contact-list">
+            <li>
+              <a href="mailto:gkpawlikgk@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                gkpawlikgk@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+48517606825">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3 5 6c0 9 6 15 15 15l3-3-5-4-3 3c-4-2-6-4-8-8l3-3-2-5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                +48 517 606 825
+              </a>
+            </li>
+            <li>
+              <span class="contact-line">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 1 0-14 0c0 6.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+                Polska
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="contact-card">
+          <h3>Umów konsultację</h3>
+          <p>Masz projekt? Porozmawiajmy o tym, jak dźwięk może podnieść napięcie sceny, rytm animacji lub jakość finalnej publikacji.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:gkpawlikgk@gmail.com">
+              Napisz do mnie
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            
+          </div>
+        </section>
+
+        <section class="contact-card">
+          <h3>Linki</h3>
+          <ul class="contact-list">
+            <li>
+              <a href="https://www.linkedin.com/in/pawlikaudio/" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 9.5V20M6.5 6.5v.1M11 20v-9.5m0 3.5c0-2 1.3-3.6 3.5-3.6S18 12 18 14.3V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 3.5h16v17H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@pawlikaudio" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12s0-4-1-5c-1.1-1-8-1-8-1s-6.9 0-8 1c-1 1-1 5-1 5s0 4 1 5c1.1 1 8 1 8 1s6.9 0 8-1c1-1 1-5 1-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>
+                YouTube
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="contact-card">
+          <h3>Języki</h3>
+          <p><strong>Polski</strong><br>Język ojczysty</p>
+          <p class="lang-secondary"><strong>English</strong><br>Very good</p>
+        </section>
+      </div>
+      <p class="footer-bottom">© <span id="year">2026</span> Paweł Pawlikowski. Wszelkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const toggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelectorAll(".site-nav a");
+    const year = document.querySelector("#year");
+
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+
+    toggle.addEventListener("click", () => {
+      const isOpen = body.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Zamknij menu" : "Otwórz menu");
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        body.classList.remove("menu-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Otwórz menu");
+      });
+    });
+
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    const sections = [...document.querySelectorAll("main section[id], footer[id]")];
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute("id");
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+        });
+      });
+    }, { rootMargin: "-45% 0px -48% 0px" });
+
+    sections.forEach((section) => activeObserver.observe(section));
+  </script>
+</body>
+</html>
